@@ -4,6 +4,8 @@ Smart Roster is a workforce operations product for a company that runs many bran
 
 The sample workspace is **Northwind Commerce Ops**: 30 fictional employees, 25 fictional brands, 5 pods, and 5 processes. It is labelled as sample data in the interface. It does not contain real people.
 
+Public source: https://github.com/Pritampatil07/datastraw-smart-roster-management
+
 ## Problem
 
 Operations managers need one monthly roster across brands that do not share a calendar. A dedicated employee who is out on a required day creates a gap. A shared desk might still be covered. The product has to tell those cases apart, keep manual edits, and refuse to call an incomplete roster valid.
