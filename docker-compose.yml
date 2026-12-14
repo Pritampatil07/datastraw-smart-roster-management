@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: smartroster
+      POSTGRES_PASSWORD: smartroster
+      POSTGRES_DB: smartroster
+    ports:
+      - "5433:5432"
+    volumes:
+      - smartroster_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartroster -d smartroster"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartroster_pg:
