@@ -1,6 +1,10 @@
 # Smart Roster — final submission report
 
-Assessment project for Datastraw Technologies Pvt. Ltd. This report describes the application as implemented and verified in this workspace. It has not been deployed, and there is no public URL.
+Assessment project for Datastraw Technologies Pvt. Ltd. This report describes the application as implemented and verified in this workspace.
+
+Public source: https://github.com/Pritampatil07/datastraw-smart-roster-management
+
+There is no public application URL yet. Render still offers a free web service, a free PostgreSQL database that expires after 30 days, and a free static site. Deploying them requires a Render account. The official sign-in page was opened and is waiting for Pritam to authenticate. No hosted database was created, and the local database was not used for hosting.
 
 ## Project overview
 

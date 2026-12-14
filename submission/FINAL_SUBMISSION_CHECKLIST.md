@@ -29,10 +29,19 @@
 - [x] `submission/SETUP_AND_RUN.md`
 - [x] `submission/DEMONSTRATION_GUIDE.md`
 
+## Publication
+
+- [x] Public GitHub repository: https://github.com/Pritampatil07/datastraw-smart-roster-management
+- [x] `.env`, `.pgdata`, `.venv`, `node_modules`, and the submission zip are not in that repository.
+- [ ] Public frontend URL. Render sign-in is still required.
+- [ ] Public backend health URL. Same blocker.
+- [ ] Demo video file. A timed script is in `submission/DEMO_RECORDING_SCRIPT.md`. No recording was fabricated.
+
 ## Application startup
 
 - [x] Health returned `database: ok` on 14 December 2026 during packaging.
 - [x] Frontend responded on http://127.0.0.1:5173 during packaging.
+- [x] Backend tests were run again after the production database guard: 17 passed in 44.71s against `smartroster_test`.
 - [ ] Not deployed. Do not add a URL.
 
 ## Known limitations
