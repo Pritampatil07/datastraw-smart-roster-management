@@ -1,6 +1,6 @@
 # Demonstration guide
 
-About four minutes. Use December 2026. Do not reset demo data during the presentation. The absence buttons change availability; use Restore scenario afterward if you want the month clean again. The verified clean state is roster id 2, version 2, DRAFT, 1,473 of 1,473 slots, 0 critical conflicts.
+About four minutes. Use the public application at https://pritam-datastraw-roster.onrender.com with December 2026. Do not publish the roster. Do not press Reset demo data. That button calls an endpoint which now returns HTTP 404 in production, but the other write buttons still change the shared sample. The absence buttons change availability. The verified public state is roster id 1, version 1, DRAFT, 1,473 of 1,473 slots, 0 critical conflicts. The local database can still show an older roster id.
 
 ## Sequence
 

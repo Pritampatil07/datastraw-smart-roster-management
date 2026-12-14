@@ -57,11 +57,19 @@ npm run dev
 
 ## URLs
 
+Local:
+
 - Application: http://127.0.0.1:5173
 - API docs: http://127.0.0.1:8000/docs
 - Health: http://127.0.0.1:8000/api/v1/health
 
-There is no deployed URL.
+Public, verified on 15 December 2026:
+
+- Application: https://pritam-datastraw-roster.onrender.com
+- API: https://pritam-datastraw-roster-api.onrender.com
+- Health: https://pritam-datastraw-roster-api.onrender.com/api/v1/health
+
+The free hosted PostgreSQL database expires on 13 January 2027. Production returns HTTP 404 for `POST /api/v1/admin/reset-demo`. There is no login.
 
 ## Tests
 

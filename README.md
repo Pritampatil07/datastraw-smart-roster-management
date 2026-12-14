@@ -171,13 +171,17 @@ cd ..\backend
 
 ## Deployment
 
-`render.yaml` describes a free Render layout: one new PostgreSQL database, one Python API, and one static frontend. It does not point at the local database. Render’s `postgres://` URL is rewritten to `postgresql+psycopg://` at startup. If `APP_ENV=production` and the database host is localhost, the API refuses to start.
+The public application is live.
 
-The free web plan has no pre-deploy command, so `alembic upgrade head` runs when the API process starts. That command only applies pending migrations. `seed_demo.py` is not part of the build or the start command. Run it once, by hand, against the new hosted database after checking that the host is not localhost. Running it again replaces that hosted workspace.
+- Frontend: https://pritam-datastraw-roster.onrender.com
+- API: https://pritam-datastraw-roster-api.onrender.com
+- Health: https://pritam-datastraw-roster-api.onrender.com/api/v1/health
 
-The API start command is `uvicorn app.main:app --host 0.0.0.0 --port $PORT`. Health is `GET /api/v1/health`. The static site is built with `VITE_API_URL` set to the public API origin and unknown paths rewritten to `index.html`.
+`render.yaml` describes the free Render layout: PostgreSQL `pritam-datastraw-roster-db`, the Python API, and the static frontend. It does not point at the local database. Render’s `postgres://` URL is rewritten to `postgresql+psycopg://` at startup. If `APP_ENV=production` and the database host is localhost, the API refuses to start.
 
-A live URL is listed here only after the deployed health check and dashboard have been opened. Until that check passes, this repository has no public application URL.
+The free web plan has no pre-deploy command, so `alembic upgrade head` runs when the API process starts. That command only applies pending migrations. `seed_demo.py` is not part of the build or the start command. The hosted sample workspace has already been loaded once. Do not run the seed again.
+
+`POST /api/v1/admin/reset-demo` returns HTTP 404 when `APP_ENV=production`, before it touches the database. In development it still replaces the sample workspace. There is no login. Other write routes remain open on the public API. The free PostgreSQL database expires on 13 January 2027 unless it is upgraded.
 
 ## Assumptions and limitations
 
@@ -187,7 +191,9 @@ A live URL is listed here only after the deployed health check and dashboard hav
 - Pending leave is visible but does not block. Only approved leave does.
 - The brand cap is hard for generated rows. Locks that exceed it are kept and flagged.
 - CP-SAT is preferred when it covers at least as much as the deterministic builder. A time limit can stop it short of proven optimality; the stored status says so.
-- Demo phone numbers and emails are fictional. Resetting demo data deletes the sample workspace in that database.
+- Demo phone numbers and emails are fictional. In development, resetting demo data deletes the sample workspace in that database. Production refuses that reset.
+- There is no authentication or role-based access. A visitor can still create or change employees, leave, assignments, settings, and the roster, and can run the absence scenarios. Publish still returns 409 while a critical gap remains.
+- The free hosted database expires on 13 January 2027.
 
 ## Manual steps before you submit
 

@@ -10,7 +10,9 @@ Command, from `backend`:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**17 passed**, 1 warning, **22.17 seconds**, exit code 0. No failures.
+First recorded run: **17 passed**, 1 warning, **22.17 seconds**, exit code 0.
+
+After the production reset guard, the same command on 15 December 2026: **18 passed**, 1 warning, **18.99 seconds**, exit code 0. The extra test is `test_production_reset_demo_cannot_alter_data`. It sets `APP_ENV` behaviour to production, calls reset, expects HTTP 404, and checks the employee row is unchanged. The development seed test still expects HTTP 200. Both runs use `smartroster_test` only.
 
 The suite is `backend/tests/test_api_and_scheduling.py`. It includes health, employee and brand validation, duplicate assignments, weekday and holiday calendars, approved leave, weekly off, comp-off, pending leave, multi-resource coverage, locked regeneration, the full absence scenario, the brand cap, a small CP-SAT month, publish refusal, and the demo seed shape.
 
@@ -22,7 +24,7 @@ Warning: Starlette’s `TestClient` imports `httpx` and emits `StarletteDeprecat
 
 `frontend/package.json` script `test` is `vitest run`.
 
-**4 passed**, **17.47 seconds**, exit code 0. No failures. File: `frontend/src/test/app.test.tsx`. Fetch is mocked, so this suite checks navigation, employee form validation, a text status label, and the dashboard error state. It does not call PostgreSQL.
+**4 passed**, **17.47 seconds** on the first recorded run, and **4 passed** in **22.64 seconds** on 15 December 2026. Exit code 0. File: `frontend/src/test/app.test.tsx`. Fetch is mocked, so this suite checks navigation, employee form validation, a text status label, and the dashboard error state. It does not call PostgreSQL.
 
 React Router printed two future-flag notices on stderr. They are not failures.
 

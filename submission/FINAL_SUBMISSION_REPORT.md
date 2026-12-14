@@ -4,7 +4,15 @@ Assessment project for Datastraw Technologies Pvt. Ltd. This report describes th
 
 Public source: https://github.com/Pritampatil07/datastraw-smart-roster-management
 
-There is no public application URL yet. Render still offers a free web service, a free PostgreSQL database that expires after 30 days, and a free static site. Deploying them requires a Render account. The official sign-in page was opened and is waiting for Pritam to authenticate. No hosted database was created, and the local database was not used for hosting.
+Public application: https://pritam-datastraw-roster.onrender.com
+
+Public API: https://pritam-datastraw-roster-api.onrender.com
+
+Health: https://pritam-datastraw-roster-api.onrender.com/api/v1/health
+
+The hosted December 2026 workspace, read on 15 December 2026 after the production reset fix was deployed, is 30 employees, 25 brands, 5 processes, 5 pods, roster version 1, DRAFT, 1,473 of 1,473 slots, 100% coverage, and 0 critical conflicts. The free PostgreSQL database expires on 13 January 2027.
+
+There is no authentication. `POST /api/v1/admin/reset-demo` returns HTTP 404 in production and was checked with `confirm` false after deploy `c262456`. The same dashboard read afterwards was unchanged. Other write routes remain open. They are listed in the checklist.
 
 ## Project overview
 

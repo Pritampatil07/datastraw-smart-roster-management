@@ -1,21 +1,34 @@
-# Demo recording script (about 4 minutes)
+# Demo recording steps
 
-No video file was created. Screen recording could not be automated from this session, and a generated video would not be genuine application footage.
+No video file was created. This session cannot capture a 3–5 minute screen recording of the live browser, and a generated file would not be genuine footage.
 
-Record the live site once it exists. Until that URL is verified, record the local workspace at http://127.0.0.1:5173 with the month set to December 2026. That local workspace is the verified demo: 30 employees, 25 brands, roster 2, version 2, draft, 1,473 of 1,473 slots filled.
+Record the public application:
+
+https://pritam-datastraw-roster.onrender.com
+
+The page is already the December 2026 workspace: 30 employees, 25 brands, 5 processes, 5 pods, 1,473 of 1,473 slots, 100% coverage, status DRAFT.
 
 Save the finished file as `submission/DataStraw_Demo_Video.mp4`.
 
-On Windows, open the app in the browser, press Win+Alt+R to start Xbox Game Bar recording, follow the times below, then press Win+Alt+R again. Move the saved clip to the path above. Do not reset demo data before recording.
+## How to capture it on Windows
 
-| Time | Do this | Say this |
+1. Open Edge or Chrome to the URL above. Use a window about 1440 pixels wide. Confirm the heading is Overview and the month is December 2026.
+2. Press Win+Alt+R to start the Xbox Game Bar recording. If that does nothing, press Win+G, open Capture, and press the record button.
+3. Follow the times below without stopping the recording.
+4. Press Win+Alt+R again to stop.
+5. Game Bar saves the clip under Videos\Captures. Move that file to `D:\smart-roster-management\submission\DataStraw_Demo_Video.mp4`.
+
+Do not press Publish. Do not press Reset demo data. Do not press the absence scenario buttons. Those change the shared workspace. For the availability explanation, point at the existing leave and conflict rows. Do not create a new leave during the recording.
+
+| Time | Open | Say |
 | --- | --- | --- |
-| 0:00–0:30 | Dashboard for December 2026. Point at employees, brands, pods, and 100% coverage. | Smart Roster builds one monthly roster across brands that do not share a calendar. These figures come from PostgreSQL. December is fully covered: 1,473 of 1,473 slots, with no open critical conflict. |
-| 0:30–1:10 | Employees, filter to the Northstar pod, open Aarav Mehta. Then Brands, open Northline. | Aarav owns Northline and backs up Harbor Home. Northline customer support and abandoned cart run on weekdays. Non-delivery runs every day. Other brands use a custom weekday set. Christmas is a company holiday. Velora’s inventory freeze is brand-only. |
-| 1:10–1:50 | Roster grid. Switch to Brand, choose Northline, then switch to Pod. | Each cell is a person on a date. Weekly off, closed, and public holiday are different states. A closed day is not a gap. |
-| 1:50–2:20 | Leave. Show Anika Rao’s approved leave and Vikram Joshi’s pending request. | Approved leave blocks scheduling. Pending leave stays visible and does not block. Weekly offs are chosen by the manager. The solver does not move them. |
-| 2:20–3:10 | Conflicts. Use “Make Northline owner unavailable” only if you are willing to restore afterwards. Show the gap, the backup, and Assign. Then show Arca still covered and Vanta short by one. | When the only eligible owner is out, the slot stops counting and a critical gap names the brand, process, and date. A shared desk can still meet its minimum. Vanta customer support needs two people, so one absence leaves it short. |
-| 3:10–3:40 | If you ran the absence actions, click Restore scenario. Open Reports and the export. | Publish stays blocked while any critical gap remains. Reports export the stored rows to CSV and Excel. |
-| 3:40–4:20 | Stay on the dashboard or the roster coverage line. | The engine prefers OR-Tools CP-SAT, keeps locked edits, and falls back to a deterministic builder when that covers more. Solver status and business coverage are separate. An optimal solve can still contain a gap, and the product says so. |
+| 0:00–0:25 | Overview | This is Smart Roster for a company that runs many brands on different calendars. The job is to fill each open desk without scheduling someone who is on leave or on their weekly off, and to say when coverage is missing. |
+| 0:25–0:55 | Stay on Overview | The sample organisation is Northwind Commerce Ops. December 2026 has 30 employees, 25 brands, 5 processes, and 5 pods. Coverage is 1,473 of 1,473 slots, 100%, with no critical conflict. The roster is still a draft. |
+| 0:55–1:35 | Employees, then Brands, Processes, and Pods | Aarav Mehta leads Northstar and owns Northline. Brands such as Northline run support on weekdays and non-delivery every day. Five processes are shared across the brands. Five pods hold the teams. |
+| 1:35–2:20 | Roster | The grid is people by date for December. Switch the view to a brand and then a pod. Weekly off, closed, and public holiday are different from an empty required slot. This month is complete. |
+| 2:20–2:55 | Availability, then Holidays | Anika Rao has approved annual leave. Vikram Joshi has a pending request. Approved leave blocks a schedule. Pending leave does not. Christmas is a company holiday. Velora has a brand-only freeze on 24 December. Weekly offs are chosen by the manager. |
+| 2:55–3:35 | Conflicts | The open items are informational overlaps for Vikram’s pending leave. They do not block publication. A real gap appears only when an eligible person is missing and the remaining people do not meet the minimum. |
+| 3:35–4:15 | Stay on Conflicts, then Roster | Point at the pending-leave text and the complete coverage line. Explain that marking the Northline owner unavailable would drop that person from the count and open a critical gap, while a shared desk such as Arca can still meet its minimum. Do not press the scenario buttons in this recording. |
+| 4:15–4:30 | Overview | The preferred engine is OR-Tools CP-SAT. A deterministic builder is kept when it covers more. Locked edits stay. Solver status and business coverage are reported separately, so a partial roster is never called complete. |
 
-Leave the sample employee records unchanged. Do not publish during the recording unless the open critical count is zero and you intend to change the draft status.
+Leave management is on the Availability page. There is no separate Leave route.
