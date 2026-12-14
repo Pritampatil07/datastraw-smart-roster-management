@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.audit import audit
+from app.config import settings as app_settings
 from app.database import get_db
 from app.models import (
     AppSetting,
@@ -1381,6 +1382,8 @@ def update_settings(body: SettingIn, db: Session = Depends(get_db), actor: str |
 
 @router.post("/admin/reset-demo")
 def reset_demo(body: ConfirmIn, db: Session = Depends(get_db), actor: str | None = None) -> dict:
+    if app_settings.app_env.strip().lower() == "production":
+        raise ApiError(404, "Not found.")
     if not body.confirm:
         raise ApiError(400, "Confirmation is required to reset demo data.")
     return reset_demo_data(db, actor=actor_name(actor), generate=True)

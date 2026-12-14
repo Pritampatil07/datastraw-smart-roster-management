@@ -443,6 +443,32 @@ def test_publish_blocked_when_gap_exists(client):
     assert blocked.status_code == 409
 
 
+def test_production_reset_demo_cannot_alter_data(client, monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "app_env", "production")
+    pod = client.post("/api/v1/pods", json={"name": "Kept Pod", "description": "Must survive"}).json()
+    created = client.post(
+        "/api/v1/employees",
+        json={
+            "employee_code": "KEEP-1",
+            "full_name": "Kept Person",
+            "email": "kept@example.com",
+            "designation": "Specialist",
+            "pod_id": pod["id"],
+            "joining_date": "2024-01-01",
+            "skills": [],
+        },
+    )
+    assert created.status_code == 201, created.text
+    before = client.get("/api/v1/employees", params={"page_size": 100}).json()
+    refused = client.post("/api/v1/admin/reset-demo", json={"confirm": True})
+    assert refused.status_code == 404
+    after = client.get("/api/v1/employees", params={"page_size": 100}).json()
+    assert after["total"] == before["total"] == 1
+    assert after["items"][0]["employee_code"] == "KEEP-1"
+
+
 def test_demo_seed_shape_and_complete_roster(client):
     response = client.post("/api/v1/admin/reset-demo", json={"confirm": True})
     assert response.status_code == 200, response.text
