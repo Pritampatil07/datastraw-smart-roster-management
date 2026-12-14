@@ -34,7 +34,6 @@ services:
   - type: web
     name: pritam-datastraw-roster
     runtime: static
-    region: oregon
     branch: main
     rootDir: frontend
     buildCommand: npm install && npm run build
